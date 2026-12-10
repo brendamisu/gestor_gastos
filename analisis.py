@@ -98,7 +98,7 @@ def porcentaje_gastos_fijos(df: pd.DataFrame) -> float | None:
         porcentaje = None
     else:
         monto_total = df["monto"].sum()
-        monto_fijo = df.loc[df["tipo"] == "fijo", "monto"].sum()
+        monto_fijo = df.loc[df["tipo"] == "Fijo", "monto"].sum()
 
         porcentaje = (monto_fijo / monto_total) * 100
 
@@ -115,7 +115,7 @@ def porcentaje_gastos_variables(df: pd.DataFrame) -> float | None:
         porcentaje = None
     else:
         monto_total = df["monto"].sum()
-        monto_variable = df.loc[df["tipo"] == "variable", "monto"].sum()
+        monto_variable = df.loc[df["tipo"] == "Variable", "monto"].sum()
 
         porcentaje = (monto_variable / monto_total) * 100
 
