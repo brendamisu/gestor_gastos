@@ -4,18 +4,10 @@ import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 
+from configuracion import CATEGORIAS
 
-ORDEN_CATEGORIAS = [
-    "Vivienda",
-    "Servicios",
-    "Supermercado",
-    "Transporte",
-    "Salud",
-    "Educación",
-    "Otros"
-]
 
-COLORES_CATEGORIAS = {
+COLORES_POR_CATEGORIA = {
     "Vivienda": "#EC725D",
     "Servicios": "#21AD60",
     "Supermercado": "#518CD8",
@@ -60,7 +52,7 @@ def graficar_montos_por_categoria(df: pd.DataFrame) -> Figure:
             # Agrupo los gastos por categoría y sumo sus montos
             df.groupby("categoria")["monto"].sum()
             # Ordeno las categorías y elimino las que no tienen registros
-            .reindex(ORDEN_CATEGORIAS).dropna()
+            .reindex(CATEGORIAS).dropna()
         )
 
         categorias = montos_por_categoria.index
@@ -68,7 +60,7 @@ def graficar_montos_por_categoria(df: pd.DataFrame) -> Figure:
 
         # Asigno un color a cada categoría
         colores = [
-            COLORES_CATEGORIAS[categoria]
+            COLORES_POR_CATEGORIA[categoria]
             for categoria in categorias
         ]
 
@@ -186,7 +178,7 @@ def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
             # Agrupo los gastos por categoría y cuento sus registros
             df.groupby("categoria").size()
             # Ordeno las categorías y elimino las que no tienen registros
-            .reindex(ORDEN_CATEGORIAS).dropna()
+            .reindex(CATEGORIAS).dropna()
             .astype(int)
         )
 
@@ -194,7 +186,7 @@ def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
         cantidades = cantidad_por_categoria.values
 
         colores = [
-            COLORES_CATEGORIAS[categoria]
+            COLORES_POR_CATEGORIA[categoria]
             for categoria in categorias
         ]
 
@@ -223,7 +215,7 @@ def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
                 [],
                 marker="o",
                 linestyle="None",
-                markerfacecolor=COLORES_CATEGORIAS[categoria],
+                markerfacecolor=COLORES_POR_CATEGORIA[categoria],
                 markeredgecolor="none",
                 markersize=8,
                 label=f"{categoria}: {cantidad}"
