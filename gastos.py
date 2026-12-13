@@ -1,3 +1,6 @@
+"""Funciones para cargar, guardar y gestionar los gastos."""
+
+
 import os
 from os import strerror
 
@@ -9,8 +12,12 @@ RUTA_CSV = os.path.join(os.path.dirname(__file__), "gastos.csv")
 
 def cargar_gastos() -> pd.DataFrame:
     """
-    Carga los gastos desde el archivo CSV y devuelve un DataFrame.
-    Si el archivo no existe, lo crea con los encabezados correspondientes.
+    Carga los gastos desde el archivo CSV y devuelve un DataFrame.  
+    Si el archivo no existe, lo crea con los encabezados correspondientes.  
+    Si ocurre un error, muestra un mensaje y vuelve a lanzar la excepción.
+
+    Retorna:
+        pd.DataFrame: DataFrame con los gastos registrados.
     """
 
     columnas = ["id", "categoria", "descripcion", "monto", "medio_pago", "tipo"]
@@ -45,7 +52,16 @@ def cargar_gastos() -> pd.DataFrame:
 
 
 def guardar_gastos(df: pd.DataFrame) -> None:
-    """Guarda los gastos del DataFrame en el archivo CSV."""
+    """
+    Guarda los gastos del DataFrame en el archivo CSV.  
+    Si ocurre un error, muestra un mensaje y vuelve a lanzar la excepción.
+
+    Parámetros:
+        df (pd.DataFrame): DataFrame con los gastos registrados.
+
+    Retorna:
+        None
+    """
 
     try:
         df.to_csv(RUTA_CSV, index=True, encoding="utf-8")
@@ -63,7 +79,20 @@ def registrar_gasto(
     medio_pago: str,
     tipo: str
 ) -> pd.DataFrame:
-    """Registra un gasto nuevo y devuelve el DataFrame actualizado."""
+    """
+    Registra un nuevo gasto y guarda los cambios en el archivo CSV.
+
+    Parámetros:
+        df (pd.DataFrame): DataFrame con los gastos registrados.
+        categoria (str): Categoría del nuevo gasto.
+        descripcion (str): Descripción del nuevo gasto.
+        monto (float): Monto del nuevo gasto.
+        medio_pago (str): Medio de pago utilizado.
+        tipo (str): Tipo de gasto.
+
+    Retorna:
+        pd.DataFrame: DataFrame actualizado.
+    """
 
     if df.empty:
         nuevo_id = 1
@@ -93,7 +122,18 @@ def modificar_gasto(
     columna: str,
     nuevo_valor: str | float
 ) -> pd.DataFrame:
-    """Modifica un campo de un gasto y devuelve el DataFrame actualizado."""
+    """
+    Modifica un campo de un gasto y guarda los cambios en el archivo CSV.
+
+    Parámetros:
+        df (pd.DataFrame): DataFrame con los gastos registrados.
+        id_gasto (int): ID del gasto que se quiere modificar.
+        columna (str): Nombre del campo que se quiere modificar.
+        nuevo_valor (str | float): Nuevo valor del campo.
+
+    Retorna:
+        pd.DataFrame: DataFrame actualizado.
+    """
 
     if columna == "descripcion":
         nuevo_valor = nuevo_valor.strip().capitalize()
@@ -106,7 +146,16 @@ def modificar_gasto(
 
 
 def eliminar_gasto(df: pd.DataFrame, id_gasto: int) -> pd.DataFrame:
-    """Elimina un gasto por su ID y devuelve el DataFrame actualizado."""
+    """
+    Elimina un gasto por su ID y guarda los cambios en el archivo CSV.
+
+    Parámetros:
+        df (pd.DataFrame): DataFrame con los gastos registrados.
+        id_gasto (int): ID del gasto que se quiere eliminar.
+
+    Retorna:
+        pd.DataFrame: DataFrame actualizado.
+    """
 
     df = df.drop(index=id_gasto)
 

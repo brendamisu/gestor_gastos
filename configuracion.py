@@ -1,3 +1,6 @@
+"""Constantes de configuración."""
+
+
 CATEGORIAS = [
     "Vivienda",
     "Servicios",

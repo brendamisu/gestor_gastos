@@ -1,3 +1,6 @@
+"""Interfaz del gestor de gastos."""
+
+
 import streamlit as st
 
 from configuracion import CATEGORIAS, MEDIOS_DE_PAGO, TIPOS_DE_GASTO
@@ -26,16 +29,20 @@ from graficos import (
 )
 
 
-st.set_page_config(page_title="Gestor de gastos", page_icon="💰", layout="wide")
+st.set_page_config(
+    page_title="Gestor de gastos",
+    page_icon="💰",
+    layout="wide",
+)
 
-# Cargo los gastos guardados en el archivo CSV
+# Cargo los gastos guardados en el archivo CSV.
 df = cargar_gastos()
 
 st.sidebar.title("¡Bienvenido!")
 st.sidebar.write("¿Qué le gustaría hacer?")
 
 
-# Establezco una sección inicial hasta que el usuario elija una
+# Establezco una sección inicial hasta que el usuario elija una.
 if "seccion" not in st.session_state:
     st.session_state.seccion = None
 
@@ -48,7 +55,7 @@ if st.sidebar.button("Gestionar mis gastos", use_container_width=True):
 if st.sidebar.button("Analizar mis gastos", use_container_width=True):
     st.session_state.seccion = "analisis"
 
-# Guardo la sección elegida por el usuario para mostrar su contenido
+# Guardo la sección elegida por el usuario para mostrar su contenido.
 seccion = st.session_state.seccion
 
 
@@ -66,12 +73,12 @@ if seccion == "registro":
         medio_pago = st.selectbox("Medio de pago", MEDIOS_DE_PAGO)
         tipo = st.selectbox("Tipo de gasto", TIPOS_DE_GASTO)
 
-        # Envío todos los campos del formulario para procesar el registro
+        # Envío todos los campos del formulario para procesar el registro.
         enviar = st.form_submit_button("Registrar gasto")
 
     if enviar:
 
-        # Evito que se registre una descripción vacía o compuesta sólo por espacios
+        # Evito que se registre una descripción vacía o compuesta sólo por espacios.
         if not descripcion.strip():
             st.error("La descripción es un campo obligatorio")
         else:
@@ -97,9 +104,14 @@ if seccion == "gestion":
     else:
         with st.expander("Modificar gasto"):
 
-            id_modificar = st.number_input("ID del gasto", min_value=1, step=1, key="id_modificar")
+            id_modificar = st.number_input(
+                "ID del gasto",
+                min_value=1,
+                step=1,
+                key="id_modificar",
+            )
 
-            # Relaciono los nombres visibles con los nombres originales de las columnas
+            # Relaciono los nombres visibles con los nombres originales de las columnas.
             campos = {
                 "Categoría": "categoria",
                 "Descripción": "descripcion",
@@ -131,7 +143,7 @@ if seccion == "gestion":
                     st.error("La descripción es un campo obligatorio")
                 
                 else:
-                    # Normalizo la nueva descripción antes de compararla con el valor actual
+                    # Normalizo la nueva descripción antes de compararla con el valor actual.
                     if columna == "descripcion":
                         nuevo_valor = nuevo_valor.strip().capitalize()
 
@@ -150,8 +162,13 @@ if seccion == "gestion":
 
         with st.expander("Eliminar gasto"):
 
-            id_eliminar = st.number_input("ID del gasto", min_value=1, step=1, key="id_eliminar")
-
+            id_eliminar = st.number_input(
+                "ID del gasto",
+                min_value=1,
+                step=1,
+                key="id_eliminar",
+            )
+            
             if st.button("Eliminar gasto"):
 
                 if id_eliminar in df.index:
@@ -163,7 +180,7 @@ if seccion == "gestion":
         st.write("")
         st.markdown("**Filtros**")
 
-        # Obtengo sólo las opciones que tienen gastos registrados
+        # Obtengo sólo las opciones que tienen gastos registrados.
         categorias_disponibles = [
             categoria for categoria in CATEGORIAS
             if categoria in df["categoria"].values
@@ -190,7 +207,7 @@ if seccion == "gestion":
 
         df_filtrado = df.copy()
 
-        # Aplico los filtros elegidos por el usuario sobre la copia del DataFrame
+        # Aplico los filtros elegidos por el usuario sobre la copia del DataFrame.
         if categoria_seleccionada != "Todas":
             df_filtrado = df_filtrado[df_filtrado["categoria"] == categoria_seleccionada]
         
@@ -206,7 +223,7 @@ if seccion == "gestion":
         if df_filtrado.empty:
             st.info("No se encontraron gastos con los filtros seleccionados")
         else:
-            # Renombro las columnas del DataFrame filtrado para mejorar la visualización de los datos
+            # Renombro las columnas del DataFrame filtrado para mejorar la visualización de los datos.
             df_visualizacion = df_filtrado.rename(columns={
                 "categoria": "Categoría",
                 "descripcion": "Descripción",

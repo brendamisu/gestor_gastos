@@ -1,3 +1,6 @@
+"""Funciones para generar gráficos."""
+
+
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -20,14 +23,20 @@ COLORES_POR_CATEGORIA = {
 
 def graficar_montos_por_categoria(df: pd.DataFrame) -> Figure:
     """
-    Genera un gráfico de barras con los montos acumulados por categoría.
+    Genera un gráfico de barras con los montos acumulados por categoría.  
     Si el DataFrame está vacío, muestra un mensaje informativo.
+
+    Parámetros:
+        df (pd.DataFrame): DataFrame con los gastos registrados.
+
+    Retorna:
+        Figure: Gráfico de barras.
     """
 
     fig, ax = plt.subplots(figsize=(6, 4.4), facecolor="#F2F2F2")
     ax.set_facecolor("#F2F2F2")
 
-    # Compruebo si existen gastos para mostrar
+    # Compruebo si existen gastos para mostrar.
     if df.empty:
         ax.text(
             0.5, 0.5,
@@ -49,16 +58,16 @@ def graficar_montos_por_categoria(df: pd.DataFrame) -> Figure:
 
     else:
         montos_por_categoria = (
-            # Agrupo los gastos por categoría y sumo sus montos
+            # Agrupo los gastos por categoría y sumo sus montos.
             df.groupby("categoria")["monto"].sum()
-            # Ordeno las categorías y elimino las que no tienen registros
+            # Ordeno las categorías y elimino las que no tienen registros.
             .reindex(CATEGORIAS).dropna()
         )
 
         categorias = montos_por_categoria.index
         montos = montos_por_categoria.values
 
-        # Asigno un color a cada categoría
+        # Asigno un color a cada categoría.
         colores = [
             COLORES_POR_CATEGORIA[categoria]
             for categoria in categorias
@@ -71,7 +80,7 @@ def graficar_montos_por_categoria(df: pd.DataFrame) -> Figure:
             color=colores
         )
 
-        # Agrego los montos encima de cada barra
+        # Agrego los montos encima de cada barra.
         etiquetas = [
             f"${monto:,.0f}".replace(",", ".")
             for monto in montos
@@ -85,7 +94,7 @@ def graficar_montos_por_categoria(df: pd.DataFrame) -> Figure:
             color="#222222"
         )
 
-        # Configuro el título del gráfico
+        # Configuro el título del gráfico.
         ax.set_title(
             "Monto acumulado por categoría",
             fontsize=13,
@@ -95,7 +104,7 @@ def graficar_montos_por_categoria(df: pd.DataFrame) -> Figure:
             color="#222222"
         )
 
-        # Configuro el tamaño, orientación y color de las etiquetas
+        # Configuro el tamaño, orientación y color de las etiquetas.
         ax.tick_params(
             axis="x",
             labelsize=9,
@@ -109,7 +118,7 @@ def graficar_montos_por_categoria(df: pd.DataFrame) -> Figure:
             colors="#222222"
         )
 
-        # Agrego una cuadrícula horizontal
+        # Agrego una cuadrícula horizontal.
         ax.set_axisbelow(True)
         ax.grid(
             axis="y",
@@ -117,7 +126,7 @@ def graficar_montos_por_categoria(df: pd.DataFrame) -> Figure:
             linewidth=0.7
         )
 
-        # Configuro el marco del gráfico
+        # Configuro el marco del gráfico.
         for borde in ax.spines.values():
             borde.set_visible(True)
             borde.set_color("#777777")
@@ -132,8 +141,14 @@ def graficar_montos_por_categoria(df: pd.DataFrame) -> Figure:
 
 def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
     """
-    Genera un gráfico de dona con la proporción de gastos por categoría.
+    Genera un gráfico de dona con la proporción y cantidad de gastos por categoría.  
     Si el DataFrame está vacío, muestra un mensaje informativo.
+
+    Parámetros:
+        df (pd.DataFrame): DataFrame con los gastos registrados.
+
+    Retorna:
+        Figure: Gráfico de dona.
     """
 
     fig, ax = plt.subplots(figsize=(6, 3.8), facecolor="#F2F2F2")
@@ -160,9 +175,9 @@ def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
 
     else:
         cantidad_por_categoria = (
-            # Agrupo los gastos por categoría y cuento sus registros
+            # Agrupo los gastos por categoría y cuento sus registros.
             df.groupby("categoria").size()
-            # Ordeno las categorías y elimino las que no tienen registros
+            # Ordeno las categorías y elimino las que no tienen registros.
             .reindex(CATEGORIAS).dropna()
             .astype(int)
         )
@@ -175,7 +190,7 @@ def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
             for categoria in categorias
         ]
 
-        # Genero el gráfico de dona y muestro los porcentajes
+        # Genero el gráfico de dona y muestro los porcentajes.
         ax.pie(
             cantidades,
             colors=colores,
@@ -193,7 +208,7 @@ def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
             }
         )
 
-        # Creo los íconos circulares de la leyenda
+        # Creo los íconos circulares de la leyenda.
         iconos_leyenda = [
             Line2D(
                 [],
@@ -208,7 +223,7 @@ def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
             for categoria, cantidad in cantidad_por_categoria.items()
         ]
 
-        # Configuro la leyenda del gráfico
+        # Configuro la leyenda del gráfico.
         ax.legend(
             handles=iconos_leyenda,
             loc="center left",
@@ -219,7 +234,7 @@ def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
             handletextpad=0.6
         )
 
-        # Configuro el título del gráfico
+        # Configuro el título del gráfico.
         ax.set_title(
             "Cantidad de gastos por categoría",
             fontsize=11,
