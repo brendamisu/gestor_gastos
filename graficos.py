@@ -24,8 +24,8 @@ def graficar_montos_por_categoria(df: pd.DataFrame) -> Figure:
     Si el DataFrame está vacío, muestra un mensaje informativo.
     """
 
-    fig, ax = plt.subplots(figsize=(6, 4), facecolor="white")
-    ax.set_facecolor("white")
+    fig, ax = plt.subplots(figsize=(6, 4.4), facecolor="#F2F2F2")
+    ax.set_facecolor("#F2F2F2")
 
     # Compruebo si existen gastos para mostrar
     if df.empty:
@@ -34,7 +34,7 @@ def graficar_montos_por_categoria(df: pd.DataFrame) -> Figure:
             "No hay gastos para mostrar.",
             ha="center",
             va="center",
-            fontsize=14,
+            fontsize=16,
             color="#222222",
             transform=ax.transAxes
         )
@@ -81,7 +81,7 @@ def graficar_montos_por_categoria(df: pd.DataFrame) -> Figure:
             barras,
             labels=etiquetas,
             padding=3,
-            fontsize=8,
+            fontsize=8.5,
             color="#222222"
         )
 
@@ -91,36 +91,21 @@ def graficar_montos_por_categoria(df: pd.DataFrame) -> Figure:
             fontsize=13,
             fontweight="bold",
             loc="left",
-            pad=18,
-            color="#222222"
-        )
-
-        # Configuro los nombres de los ejes
-        ax.set_xlabel(
-            "Categorías",
-            fontsize=11,
-            labelpad=8,
-            color="#222222"
-        )
-
-        ax.set_ylabel(
-            "Monto ($)",
-            fontsize=11,
-            labelpad=12,
+            pad=13,
             color="#222222"
         )
 
         # Configuro el tamaño, orientación y color de las etiquetas
         ax.tick_params(
             axis="x",
-            labelsize=8.5,
+            labelsize=9,
             rotation=30,
             colors="#222222"
         )
 
         ax.tick_params(
             axis="y",
-            labelsize=8,
+            labelsize=8.5,
             colors="#222222"
         )
 
@@ -151,8 +136,8 @@ def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
     Si el DataFrame está vacío, muestra un mensaje informativo.
     """
 
-    fig, ax = plt.subplots(figsize=(6, 4), facecolor="white")
-    ax.set_facecolor("white")
+    fig, ax = plt.subplots(figsize=(6, 3.8), facecolor="#F2F2F2")
+    ax.set_facecolor("#F2F2F2")
 
     if df.empty:
         ax.text(
@@ -160,7 +145,7 @@ def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
             "No hay gastos para mostrar.",
             ha="center",
             va="center",
-            fontsize=14,
+            fontsize=12.5,
             color="#222222",
             transform=ax.transAxes
         )
@@ -194,16 +179,16 @@ def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
         ax.pie(
             cantidades,
             colors=colores,
-            autopct="%.1f%%",
+            autopct="%.0f%%",
             startangle=90,
             counterclock=False,
-            pctdistance=0.8,
-            radius=1,
+            pctdistance=0.79,
+            radius=0.9,
             wedgeprops={
                 "width": 0.39,
             },
             textprops={
-                "fontsize": 8.2,
+                "fontsize": 8,
                 "color": "#222222"
             }
         )
@@ -229,7 +214,7 @@ def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
             loc="center left",
             bbox_to_anchor=(0.98, 0.5),
             frameon=False,
-            fontsize=9,
+            fontsize=8.5,
             labelspacing=1.2,
             handletextpad=0.6
         )
@@ -237,11 +222,9 @@ def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
         # Configuro el título del gráfico
         ax.set_title(
             "Cantidad de gastos por categoría",
-            fontsize=13,
+            fontsize=11,
             fontweight="bold",
-            loc="left",
-            pad=5,
-            x=0.01,
+            loc="center",
             color="#222222"
         )
 
@@ -251,12 +234,5 @@ def graficar_cantidad_por_categoria(df: pd.DataFrame) -> Figure:
             borde.set_visible(True)
             borde.set_color("#777777")
             borde.set_linewidth(0.8)
-
-    fig.subplots_adjust(
-        left=0.04,
-        right=0.76,
-        top=0.86,
-        bottom=0.03
-    )
 
     return fig
